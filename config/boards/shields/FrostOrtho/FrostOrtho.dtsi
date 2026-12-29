@@ -101,6 +101,66 @@
     };
 };
 
+// ========================================
+// ステータス LED（zmk-vfx-status-led。色や表示内容は FrostOrtho Studio から変更可能）
+// XIAO の RGB LED: P0.26 赤・P0.30 緑・P0.06 青（Low で点灯）
+// pwm0 は XIAO の既定で P0.17（充電の信号）を使うので、pwm1 にする
+// ========================================
+/ {
+    status_leds {
+        compatible = "pwm-leds";
+        status_led_red: status_led_red {
+            pwms = <&pwm1 0 PWM_USEC(1000) PWM_POLARITY_INVERTED>;
+        };
+        status_led_green: status_led_green {
+            pwms = <&pwm1 1 PWM_USEC(1000) PWM_POLARITY_INVERTED>;
+        };
+        status_led_blue: status_led_blue {
+            pwms = <&pwm1 2 PWM_USEC(1000) PWM_POLARITY_INVERTED>;
+        };
+    };
+
+    aliases {
+        led-red = &status_led_red;
+        led-green = &status_led_green;
+        led-blue = &status_led_blue;
+    };
+
+    // 充電中かどうか（Low = 充電中）
+    chg_stat: chg_stat {
+        compatible = "custom,chg-stat";
+        gpios = <&gpio0 17 GPIO_ACTIVE_LOW>;
+        status = "okay";
+    };
+};
+
+&pwm1 {
+    status = "okay";
+    pinctrl-0 = <&status_led_pwm_default>;
+    pinctrl-1 = <&status_led_pwm_sleep>;
+    pinctrl-names = "default", "sleep";
+};
+
+&pinctrl {
+    status_led_pwm_default: status_led_pwm_default {
+        group1 {
+            psels = <NRF_PSEL(PWM_OUT0, 0, 26)>,
+                <NRF_PSEL(PWM_OUT1, 0, 30)>,
+                <NRF_PSEL(PWM_OUT2, 0, 6)>;
+            nordic,invert;
+        };
+    };
+
+    status_led_pwm_sleep: status_led_pwm_sleep {
+        group1 {
+            psels = <NRF_PSEL(PWM_OUT0, 0, 26)>,
+                <NRF_PSEL(PWM_OUT1, 0, 30)>,
+                <NRF_PSEL(PWM_OUT2, 0, 6)>;
+            low-power-enable;
+        };
+    };
+};
+
 // NFC ピン（P0.09 / P0.10）を GPIO として使う
 // Zephyr 4.1 で CONFIG_NFCT_PINS_AS_GPIOS から移行
 &uicr {

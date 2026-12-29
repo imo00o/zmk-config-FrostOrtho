@@ -2,45 +2,41 @@ manifest:
   remotes:
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
-    - name: caksoylar
-      url-base: https://github.com/caksoylar
-    - name: sekigon-gonnoc  # PAW3222
-      url-base: https://github.com/sekigon-gonnoc
     - name: cormoran
       url-base: https://github.com/cormoran
+    - name: 4mplelab
+      url-base: https://github.com/4mplelab
     - name: kot149  # マウスジェスチャー
       url-base: https://github.com/kot149
-    - name: 4mplelab  # US/JIS の変換
-      url-base: https://github.com/4mplelab
   projects:
-    # ZMK main (Zephyr 4.1) + Studio 拡張対応の cormoran 版（FrostOrthoMeta / FrostOrthoLine と同じ）
+    # ZMK main (Zephyr 4.1) + Studio 拡張
+    # cormoran の main+dya に公式 ZMK の更新を取り込んだもの。モジュールの組み合わせは 4mplelab/zmk-config-LisM に合わせている
     - name: zmk
-      remote: cormoran
-      revision: main+dya
+      remote: 4mplelab
+      revision: main+4mple
       import: app/west.yml
-    - name: zmk-driver-paw3222
-      remote: sekigon-gonnoc
-      revision: main
     - name: zmk-mouse-gesture
       remote: kot149
       revision: v2
-    - name: zmk-rgbled-widget
-      remote: caksoylar
+
+    # トラックボール
+    - name: zmk-driver-paw3222  # sekigon-gonnoc 版 + 縦横の速度比の調整
+      remote: 4mplelab
+      revision: feature/xy-resolution
+    - name: zmk-module-runtime-input-processor  # スクロールレイヤーを「一番上のレイヤー」で判定できる版
+      remote: 4mplelab
+      revision: feature/active-layers-top
+    - name: zmk-input-processor-straighten  # 縦の動きをまっすぐにする
+      remote: 4mplelab
       revision: main
-    # Studio モジュール
-    - name: zmk-module-ble-management
-      remote: cormoran
-      revision: main
-    - name: zmk-module-settings-rpc
-      remote: cormoran
-      revision: main
-    - name: zmk-module-runtime-input-processor
-      remote: cormoran
-      revision: main
+
+    # エンコーダー（何カチッで1回動くかを変えられる版）
     - name: zmk-behavior-runtime-sensor-rotate
-      remote: cormoran
-      revision: main
-    - name: zmk-feature-custom-settings  # コンボ・マクロの保存先
+      remote: 4mplelab
+      revision: feature/clicks-per-trigger
+
+    # コンボ・マクロ・タップダンス・判定時間
+    - name: zmk-feature-custom-settings  # 設定の保存先
       remote: cormoran
       revision: main
     - name: zmk-feature-runtime-combo
@@ -49,12 +45,53 @@ manifest:
     - name: zmk-feature-runtime-macro
       remote: cormoran
       revision: main
-    # US/JIS 変換
+    - name: zmk-feature-runtime-tapdance
+      remote: cormoran
+      revision: main
+    - name: zmk-feature-runtime-hold-tap
+      remote: 4mplelab
+      revision: main
+
+    # 接続（BLE 管理、接続先ごとのレイヤー・OS・JIS 変換、BLE の名前と送信出力）
+    - name: zmk-module-ble-management
+      remote: cormoran
+      revision: main
+    - name: zmk-feature-default-layer
+      remote: cormoran
+      revision: feat/settings-initialized-event
+    - name: zmk-feature-os-detection
+      remote: cormoran
+      revision: main
     - name: zmk-layout-shift
       remote: 4mplelab
       revision: v2-public-state-api
     - name: zmk-feature-endpoint-layout-shift
       remote: 4mplelab
+      revision: main
+    - name: zmk-feature-ble-radio
+      remote: 4mplelab
+      revision: main
+
+    # 本体（省電力、FW 情報、電池、動作の記録、LED）
+    - name: zmk-module-settings-rpc
+      remote: 4mplelab
+      revision: fix/get-activity-settings-values
+    - name: zmk-feature-device-info
+      remote: cormoran
+      revision: main
+    - name: zmk-module-battery-history
+      remote: cormoran
+      revision: main
+    - name: zmk-feature-watchdog
+      remote: cormoran
+      revision: main
+    - name: zmk-vfx-status-led
+      remote: 4mplelab
+      revision: main
+
+    # Studio でのキーマップ読み込みを速くする
+    - name: zmk-feature-fast-keymap
+      remote: cormoran
       revision: main
   self:
     path: config

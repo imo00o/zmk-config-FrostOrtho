@@ -84,6 +84,14 @@
 };
 
 / {
+    // 縦の動きをまっすぐにする（初期値はオフ。FrostOrtho Studio で強さを変える）
+    // setting-key は Studio のトラックボールの定義（processor）と同じ名前にすること
+    straighten: straighten {
+        compatible = "simplelab,input-processor-straighten";
+        setting-key = "mouse";
+        #input-processor-cells = <0>;
+    };
+
     trackball_listener: trackball_listener {
         status = "okay";
         compatible = "zmk,input-listener";
@@ -94,6 +102,7 @@
             &zip_mouse_gesture // マウスジェスチャー（方向調整後に置くこと）
             &scroll_runtime_input_processor
             &hscroll_runtime_input_processor
+            &straighten // カーソル移動だけに効くように最後に置く
         >;
     };
 };

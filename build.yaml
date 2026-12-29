@@ -21,12 +21,10 @@
 # artifact-name はドキュメントに記載のファイル名（従来の名前）に合わせている
 include:
   - board: xiao_ble//zmk
-    # shield: FrostOrtho_R rgbled_adapter # zmk-rgbled-widgetを使用する場合はこっちを使う
     shield: FrostOrtho_R
     snippet: studio-rpc-usb-uart
     artifact-name: FrostOrtho_R-seeeduino_xiao_ble-zmk
   - board: xiao_ble//zmk
-    # shield: FrostOrtho_L rgbled_adapter # zmk-rgbled-widgetを使用する場合はこっちを使う
     shield: FrostOrtho_L
     artifact-name: FrostOrtho_L-seeeduino_xiao_ble-zmk
   - board: xiao_ble//zmk

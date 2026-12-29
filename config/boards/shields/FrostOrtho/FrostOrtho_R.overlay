@@ -5,8 +5,10 @@
 #include <input/processors/runtime-input-processor.dtsi>
 #include <dt-bindings/zmk/runtime_input_processor.h>
 #include <zephyr/dt-bindings/dt-util.h>
-#include <behaviors/battery_history_request.dtsi>
 #include <mouse-gesture.dtsi>
+
+// keymap 側で、右手（Central）だけで使う設定（US/JIS 変換）を有効にする
+#define FROSTORTHO_CENTRAL
 
 &default_transform {
     col-offset = <6>;

@@ -17,13 +17,18 @@
 #     artifact-name: corne_left_with_logging
 #
 
+# Zephyr 4.1 でボード名が seeeduino_xiao_ble から xiao_ble//zmk に変わった
+# artifact-name はドキュメントに記載のファイル名（従来の名前）に合わせている
 include:
-  - board: seeeduino_xiao_ble
+  - board: xiao_ble//zmk
     # shield: FrostOrtho_R rgbled_adapter # zmk-rgbled-widgetを使用する場合はこっちを使う
     shield: FrostOrtho_R
     snippet: studio-rpc-usb-uart
-  - board: seeeduino_xiao_ble
+    artifact-name: FrostOrtho_R-seeeduino_xiao_ble-zmk
+  - board: xiao_ble//zmk
     # shield: FrostOrtho_L rgbled_adapter # zmk-rgbled-widgetを使用する場合はこっちを使う
     shield: FrostOrtho_L
-  - board: seeeduino_xiao_ble
+    artifact-name: FrostOrtho_L-seeeduino_xiao_ble-zmk
+  - board: xiao_ble//zmk
     shield: settings_reset
+    artifact-name: settings_reset-seeeduino_xiao_ble-zmk

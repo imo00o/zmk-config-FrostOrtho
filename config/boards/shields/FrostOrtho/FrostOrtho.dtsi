@@ -72,7 +72,6 @@
     
     kscan0: kscan {
         compatible = "zmk,kscan-gpio-matrix";
-        label = "KSCAN";
         diode-direction = "col2row";
             row-gpios
                 = <&xiao_d 1 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> 
@@ -100,6 +99,17 @@
         compatible = "zmk,input-listener";
         status = "disabled";
     };
+};
+
+// NFC ピン（P0.09 / P0.10）を GPIO として使う
+// Zephyr 4.1 で CONFIG_NFCT_PINS_AS_GPIOS から移行
+&uicr {
+    nfct-pins-as-gpios;
+};
+
+// 基板標準の spi2 は D8〜D10 を使うため、マトリクスの列と衝突しないよう無効化する
+&spi2 {
+    status = "disabled";
 };
 
 &spi0 {

@@ -8,42 +8,53 @@ manifest:
       url-base: https://github.com/sekigon-gonnoc
     - name: cormoran
       url-base: https://github.com/cormoran
-    - name: imo00o
-      url-base: https://github.com/imo00o
     - name: kot149  # マウスジェスチャー
       url-base: https://github.com/kot149
+    - name: 4mplelab  # US/JIS の変換
+      url-base: https://github.com/4mplelab
   projects:
-    #　- name: zmk
-    #   remote: zmkfirmware
-    #   revision: v0.3.0
+    # ZMK main (Zephyr 4.1) + Studio 拡張対応の cormoran 版（FrostOrthoMeta / FrostOrthoLine と同じ）
     - name: zmk
       remote: cormoran
-      revision: v0.3-branch+dya
+      revision: main+dya
       import: app/west.yml
     - name: zmk-driver-paw3222
       remote: sekigon-gonnoc
       revision: main
     - name: zmk-mouse-gesture
       remote: kot149
-      revision: v1
+      revision: v2
     - name: zmk-rgbled-widget
       remote: caksoylar
-      revision: v0.3.0
-    # DYA Studio モジュール
+      revision: main
+    # Studio モジュール
     - name: zmk-module-ble-management
-      remote: cormoran
-      revision: zmk-v0.3.0.0
-    - name: zmk-module-battery-history
       remote: cormoran
       revision: main
     - name: zmk-module-settings-rpc
       remote: cormoran
-      revision: zmk-v0.3.0.0
+      revision: main
     - name: zmk-module-runtime-input-processor
       remote: cormoran
-      revision: zmk-v0.3.0.0
+      revision: main
     - name: zmk-behavior-runtime-sensor-rotate
       remote: cormoran
-      revision: zmk-v0.3.0.0
+      revision: main
+    - name: zmk-feature-custom-settings  # コンボ・マクロの保存先
+      remote: cormoran
+      revision: main
+    - name: zmk-feature-runtime-combo
+      remote: cormoran
+      revision: main
+    - name: zmk-feature-runtime-macro
+      remote: cormoran
+      revision: main
+    # US/JIS 変換
+    - name: zmk-layout-shift
+      remote: 4mplelab
+      revision: v2-public-state-api
+    - name: zmk-feature-endpoint-layout-shift
+      remote: 4mplelab
+      revision: main
   self:
     path: config

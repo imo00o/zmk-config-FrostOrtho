@@ -4,7 +4,7 @@
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/pointing.h>
-#include <behaviors/runtime-sensor-rotate.dtsi>
+#include <behaviors/runtime_macro.dtsi>
 #include <mouse-gesture.dtsi>
 
 #define MOUSE 6
@@ -38,15 +38,32 @@
     };
 };
 
-/ {
-    combos { compatible = "zmk,combos"; };
+#ifdef FROSTORTHO_CENTRAL
+// US/JIS 変換（接続先ごとに FrostOrtho Studio で切り替える。初期値はオフ）
+// &kp が変換つきになる。この順番で、behaviors.dtsi より後に読み込むこと
+#include <layout_shift_kp_override.dtsi>
+#include <endpoint_layout_shift.dtsi>
 
+// label があると &kp の内部名が変わり、Studio で保存したキーが無効になるので消す
+&kp {
+    /delete-property/ label;
+    display-name = "Key Press";
+};
+
+&original_key_press {
+    /delete-property/ label;
+};
+#endif
+
+/ {
+    // コンボは FrostOrtho Studio / DYA Studio（zmk-feature-runtime-combo）から追加・編集する
+
+    // ここのマクロはファームウェア固定。Studio で作ったマクロは &rmacro <番号> で割り当てる
     macros {
         to_layer_0: to_layer_0 {
             compatible = "zmk,behavior-macro-one-param";
             #binding-cells = <1>;
             bindings = <&to 0 &macro_param_1to1 &kp MACRO_PLACEHOLDER>;
-            label = "TO_LAYER_0";
         };
 
         screenshot: screenshot {
@@ -58,15 +75,12 @@
                 <&kp LEFT_WIN &kp LEFT_SHIFT &kp S>,
                 <&macro_release>,
                 <&kp LEFT_WIN &kp LEFT_SHIFT &kp S>;
-
-            label = "SCREENSHOT";
         };
     };
 
     behaviors {
         lt_to_layer_0: lt_to_layer_0 {
             compatible = "zmk,behavior-hold-tap";
-            label = "LAYER_TAP_TO_0";
             bindings = <&mo>, <&to_layer_0>;
 
             #binding-cells = <2>;
